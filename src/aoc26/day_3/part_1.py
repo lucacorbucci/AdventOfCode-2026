@@ -27,7 +27,6 @@ def count_squares(grid, positions):
     unique_squares = set()
     while positions:
         pos_x, pos_y = positions.pop(0)
-        # print(f"Searching for squares starting from position ({pos_x}, {pos_y})")
         squares = search_squares(pos_x, pos_y, grid)
         for square in squares:
             unique_squares.add(square)
@@ -41,12 +40,10 @@ def read_grid(file_path: str) -> list[list[str]]:
 
 
 grid = read_grid("./input.txt")
-print(grid)
 positions = []
 for i in range(len(grid)):
     for j in range(len(grid[0])):
         if grid[i][j] == "#":
             positions.append((i, j))
 
-print(positions)
 print(count_squares(grid, positions))
