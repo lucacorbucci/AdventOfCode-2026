@@ -6,7 +6,9 @@ def open_file(file_path: str) -> list[str]:
         return list(f.read())
 
 
-def travel(queues: dict[str, list[int]], program: list[str], waypoints_size: int) -> int:
+def travel(
+    queues: dict[str, list[int]], program: list[str], waypoints_size: int
+) -> int:
     distance = 0
     position = 0
 
