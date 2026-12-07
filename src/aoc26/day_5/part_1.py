@@ -1,4 +1,4 @@
-from functools import cache
+from collections import deque
 
 
 def read_input(file_path: str) -> set[str]:
@@ -6,7 +6,6 @@ def read_input(file_path: str) -> set[str]:
         return {str(x[1:-1]) for x in f.read().split(" ")}
 
 
-@cache
 def press_button(value: int, button: str) -> int:
     match button:
         case b if b.isdigit():
@@ -30,10 +29,10 @@ def press_button(value: int, button: str) -> int:
 
 
 def bfs(buttons: set[str], depth: int) -> int:
-    queue = [(0, 0)]
+    queue = deque([(0, 0)])
     results = []
     while queue:
-        current_value, current_depth = queue.pop(0)
+        current_value, current_depth = queue.popleft()
         if current_depth == depth:
             results.append(current_value)
         else:
